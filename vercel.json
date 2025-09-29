@@ -2,12 +2,11 @@
   "version": 2,
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
-    { "src": "images/**/*", "use": "@vercel/static" },
+    { "src": "styles.css", "use": "@vercel/static" },
     { "src": "main.js", "use": "@vercel/static" },
     { "src": "script.js", "use": "@vercel/static" },
-    { "src": "styles/**/*", "use": "@vercel/static" }
+    { "src": "images/**/*", "use": "@vercel/static" },
+    { "src": "favicon.ico", "use": "@vercel/static" }
   ],
-  "routes": [
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
