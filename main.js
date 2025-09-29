@@ -6,6 +6,7 @@ let selectedUserType = '';
 let gallerySwiper = null;
 let GALLERY_ITEMS = [];
 let _imageManifest = null;
+let _suppressGalleryClickUntil = 0; // guard to suppress stray image clicks after nav arrows
 
 // Boot
 document.addEventListener('DOMContentLoaded', () => {
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .finally(() => {
       populateGallery(); // sets GALLERY_ITEMS and renders initial carousel
     });
-  ensureLeaflet().then(() => initializeMap()).catch(() => {});
+  lazyLoadMap();
   initializePhasingAccordion();
   initializeBackToTop();
   initializeForm();
@@ -180,6 +181,20 @@ function ensureLeaflet() {
   return loadScriptWithFallbacks(urls, () => !!window.L);
 }
 
+function lazyLoadMap() {
+  const mapEl = document.getElementById('map');
+  if (!mapEl) return;
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    ensureLeaflet().then(() => initializeMap()).catch(() => {});
+  };
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if (e.isIntersecting) { load(); obs.disconnect(); } });
+  }, { rootMargin: '200px 0px' });
+  io.observe(mapEl);
+}
+
 function ensureSwiper() {
   if (window.Swiper) return Promise.resolve();
   const urls = [
@@ -199,7 +214,8 @@ function initializeMap() {
     console.warn('Leaflet not loaded, skipping map.');
     return;
   }
-  const center = [-29.06, 26.16]; // Approx. Bloemfontein area
+  // TODO: update to exact coordinates when confirmed
+  const center = [-29.06, 26.16]; // Bloemfontein (approx)
   const map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView(center, 13);
 
   // Standard light OSM tiles
@@ -218,25 +234,6 @@ function initializeMap() {
     className: 'glow-pin'
   }).addTo(map);
   pin.bindPopup('<strong>Roderick Park</strong><br>Douglas Valley, Bloemfontein');
-
-  // Additional landmarks (approximate locations)
-  const landmarks = [
-    { name: 'Northridge Mall', coords: [-29.049, 26.161] },
-    { name: 'N1 Access', coords: [-29.073, 26.129] },
-    { name: 'Bloemfontein Airport', coords: [-29.0927, 26.3024] },
-    { name: 'Schools Cluster', coords: [-29.08, 26.19] }
-  ];
-  landmarks.forEach(lm => {
-    const m = L.circleMarker(lm.coords, {
-      radius: 6,
-      color: '#A9FFCB',
-      weight: 2,
-      fillColor: '#A9FFCB',
-      fillOpacity: 0.25,
-      className: 'glow-pin'
-    }).addTo(map);
-    m.bindPopup(`<strong>${lm.name}</strong>`);
-  });
 }
   initializeMedia();
   loadImageManifestAndApply();
@@ -671,7 +668,8 @@ function renderGallerySlides(filter) {
   wrapper.innerHTML = items.map(it => `
     <div class="swiper-slide">
       <div class="gallery-item glass-card" data-category="${it.category}">
-        <img class="gallery-img" src="${it.src}" alt="${escapeHtml(it.alt || it.title || '')}" loading="lazy" decoding="async">
+        <img class="gallery-img" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="${it.src}" alt="${escapeHtml(it.alt || it.title || '')}" loading="lazy" decoding="async">
+        <div class="image-placeholder" aria-hidden="true"></div>
       </div>
     </div>
   `).join('');
@@ -700,9 +698,11 @@ function initOrUpdateSwiper() {
     lazy: { checkInView: true, loadPrevNext: true, loadOnTransitionStart: true },
     watchSlidesProgress: true,
     watchSlidesVisibility: true,
-    autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
+    autoplay: { delay: 3500, disableOnInteraction: true, pauseOnMouseEnter: true },
     mousewheel: { forceToAxis: true, sensitivity: 0.6 },
     keyboard: { enabled: true },
+    preventClicks: true,
+    preventClicksPropagation: true,
     navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
     pagination: { el: '.swiper-pagination', type: 'progressbar' },
     observer: true,
@@ -716,6 +716,54 @@ function initOrUpdateSwiper() {
       1400: { slidesPerView: 5, spaceBetween: 20 }
     }
   });
+
+  // Keep arrow clicks from triggering image/lightbox underneath
+  const prev = el.querySelector('.swiper-button-prev');
+  const next = el.querySelector('.swiper-button-next');
+  const temporarilySuppressGalleryClicks = (ms = 900) => {
+    _suppressGalleryClickUntil = Date.now() + ms;
+    const imgs = el.querySelectorAll('.gallery-img');
+    imgs.forEach(img => { img.style.pointerEvents = 'none'; img.style.userSelect = 'none'; });
+    setTimeout(() => {
+      imgs.forEach(img => { img.style.pointerEvents = ''; img.style.userSelect = ''; });
+    }, ms + 50);
+  };
+  [prev, next].forEach((btn) => {
+    if (!btn) return;
+    btn.setAttribute('aria-label', btn.classList.contains('swiper-button-prev') ? 'Previous slide' : 'Next slide');
+    ['pointerdown', 'mousedown', 'touchstart', 'pointerup', 'mouseup', 'touchend', 'click', 'dblclick'].forEach((evt) => {
+      btn.addEventListener(evt, (e) => {
+        // prevent text/image selection and suppress stray clicks
+        try { e.preventDefault(); } catch {}
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        temporarilySuppressGalleryClicks();
+      }, { passive: false });
+    });
+  });
+
+  // Capture-phase guard: if a click ends on an image shortly after arrow press, cancel it
+  if (!el.dataset.arrowShield) {
+    const canceler = (e) => {
+      try {
+        if (Date.now() <= _suppressGalleryClickUntil && e.target && e.target.closest && e.target.closest('.gallery-img')) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }
+      } catch {}
+    };
+    ['pointerup','mouseup','touchend','click','dblclick'].forEach(type => el.addEventListener(type, canceler, true));
+    // prevent text/image selection inside carousel
+    el.addEventListener('selectstart', (e) => { e.preventDefault(); }, true);
+    // prevent image dragging from causing ghost clicks
+    el.addEventListener('dragstart', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.gallery-img')) {
+        e.preventDefault();
+      }
+    }, true);
+    el.dataset.arrowShield = '1';
+  }
 }
 
 function deriveMetaFromFilename(src, fallbackCategory, fallbackTitle, fallbackCaption) {
@@ -798,7 +846,16 @@ function attachLightboxHandlers() {
   document.querySelectorAll('.gallery-carousel .gallery-img').forEach(img => {
     if (img.dataset.lb === '1') return;
     img.style.cursor = 'zoom-in';
-    img.addEventListener('click', () => openLightbox(img));
+    img.addEventListener('click', (e) => {
+      // If an arrow was just used, ignore this click to avoid accidental open
+      if (Date.now() <= _suppressGalleryClickUntil) {
+        try { e.preventDefault(); } catch {}
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        return;
+      }
+      openLightbox(img);
+    }, { capture: true });
     img.dataset.lb = '1';
   });
 }
@@ -977,7 +1034,7 @@ function refreshGalleryFromManifest() {
 }
 
 function applySrcsetForImage(img, manifest, sizes) {
-  const src = img.getAttribute('src');
+  const src = img.getAttribute('data-src') || img.getAttribute('src');
   if (!src) return;
   const entry = manifest[src] || manifest[src.replace(/\\/g, '/')];
   if (!entry || !Array.isArray(entry.webp) || !entry.webp.length) return;
