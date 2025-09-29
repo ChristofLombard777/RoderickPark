@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roderick Park — Bloemfontein Residential Development | Investor & Buyer Enquiries</title>
+    <meta name="description" content="Shovel-ready residential development in Douglas Valley, Bloemfontein. Approvals & services in place. Request the investment pack or pre-register today.">
+    <meta name="keywords" content="roderick park bloemfontein, douglas valley development, bloemfontein residential investment, new development free state, build-to-rent bloemfontein">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Kill-switch to hide any legacy sticky CTA immediately, even with stale CSS -->
+    <style id="kill-sticky-cta">
+      #sticky-cta,.sticky-cta,[role="complementary"][aria-live="polite"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+    </style>
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- Swiper Carousel CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper@11/swiper-bundle.min.css">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Turningpoint Property Group",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+27824256835",
+            "email": "daniel@assistgroup.co.za",
+            "contactType": "sales"
+        }
+    }
+    </script>
+    <!-- RealEstateDevelopment Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateDevelopment",
+      "name": "Roderick Park",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bloemfontein",
+        "addressRegion": "Free State",
+        "addressCountry": "ZA"
+      },
+      "numberOfAccommodationUnits": 485,
+      "developer": {
+        "@type": "Organization",
+        "name": "Turningpoint Property Group"
+      }
+    }
+    </script>
+    <!-- FAQPage Schema (mirrors visible FAQ items) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What approvals are in place?", "acceptedAnswer": {"@type": "Answer", "text": "All municipal approvals, zoning, and bulk services are completed and ready for development."}},
+        {"@type": "Question", "name": "What is the development timeline?", "acceptedAnswer": {"@type": "Answer", "text": "Construction can commence immediately with phased delivery over 18–24 months."}},
+        {"@type": "Question", "name": "What are the unit price ranges?", "acceptedAnswer": {"@type": "Answer", "text": "Target market is R850k–R950k bracket, positioned for middle-income buyers."}}
+      ]
+    }
+    </script>
+</head>
+<body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-nosplit="1">Roderick Park<br><span class="nowrap">Bloemfontein</span></h1>
+                <h2 class="hero-subtitle">Fully Approved Residential Development</h2>
+                <p class="hero-description">Bulk-serviced, shovel-ready site in Douglas Valley with strong middle-income demand.</p>
+                
+                <div class="hero-ctas">
+                    <button class="btn btn-primary" onclick="scrollToForm()">Request Investment Pack</button>
+                    <button class="btn btn-secondary" onclick="bookCall()">Book a Call / Site Visit</button>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img class="hero-img" src="images/hero-aerial.jpg" alt="Douglas Valley aerial view" fetchpriority="high" decoding="async">
+                <div class="image-placeholder"><span>Aerial View of Douglas Valley</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Band: static under hero, above Strategic Location -->
+    <section id="cta-band" class="cta-band">
+        <div class="container">
+            <div class="cta-content glass-card">
+                <div class="cta-text">
+                    <h3>Book a 15-minute intro call</h3>
+                    <p>Discuss the investment case, phasing, and data room access.</p>
+                </div>
+                <a class="btn btn-primary" href="#" onclick="bookCall()">Book Call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Highlights -->
+    <section id="highlights" class="highlights">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">✓</div>
+                    <h3>Shovel-Ready Approvals</h3>
+                    <p>All municipal approvals and services in place</p>
+                </div>
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">📍</div>
+                    <h3>Strategic Location</h3>
+                    <p>Prime Douglas Valley positioning</p>
+                </div>
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">📈</div>
+                    <h3>Proven Demand</h3>
+                    <p>Strong middle-income market appetite</p>
+                </div>
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">🏗️</div>
+                    <h3>Scalable Masterplan</h3>
+                    <p>Phased development approach</p>
+                </div>
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">💰</div>
+                    <h3>Attractive Price Point</h3>
+                    <p>R850k-R950k target bracket</p>
+                </div>
+                <div class="highlight-card glass-card">
+                    <div class="highlight-icon">🏢</div>
+                    <h3>Institutional-Grade Exit Paths</h3>
+                    <p>Multiple monetization strategies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Snapshot -->
+    <section id="snapshot" class="snapshot">
+        <div class="container">
+            <div class="glass-card">
+                <h2 data-animate>Project Snapshot</h2>
+                <div class="snapshot-grid">
+                    <div class="snapshot-item">
+                        <span class="label">Location</span>
+                        <span class="value">Douglas Valley, Bloemfontein</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="label">Units</span>
+                        <span class="value"><span class="count" data-count="485">0</span> units across <span class="count" data-count="4">0</span> erven</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="label">Status</span>
+                        <span class="value">Zoning & services completed</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="label">Approach</span>
+                        <span class="value">Phased development</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Case -->
+    <section id="investment" class="investment">
+        <div class="container">
+            <h2 data-animate>Investment Case</h2>
+            <div class="investment-grid">
+                <div class="glass-card">
+                    <h3>Market Demand</h3>
+                    <p>Strong demand in the R850k–R950k bracket with proven market appetite in Douglas Valley area.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Development Ready</h3>
+                    <p>All approvals secured, bulk services in place, ready for immediate construction commencement.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Strategic Location</h3>
+                    <p>Prime positioning near Northridge Mall with excellent access to amenities and transport links.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Exit Strategies</h3>
+                    <p>Multiple monetization paths including JV partnerships, bulk acquisition, and phased sales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 data-animate>Development Gallery</h2>
+            <div class="gallery-filters">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="masterplan">Masterplan</button>
+                <button class="filter-chip" data-filter="exterior">Exteriors</button>
+                <button class="filter-chip" data-filter="interior">Interiors</button>
+                <button class="filter-chip" data-filter="plan">Floor Plans</button>
+            </div>
+            <div class="gallery-carousel swiper">
+                <div class="swiper-wrapper"><!-- Slides injected by JS --></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Types & Features -->
+    <section id="unit-types" class="unit-types">
+        <div class="container">
+            <h2 data-animate>Unit Types & Features</h2>
+            <div class="unit-grid">
+                <!-- 2-Bedroom Card -->
+                <div class="unit-card glass-card">
+                    <h3>2-Bedroom Townhouses</h3>
+                    <div class="unit-features">
+                        <div class="feature-item"><span>Size</span><strong>±85m²</strong></div>
+                        <div class="feature-item"><span>Bedrooms</span><strong>2</strong></div>
+                        <div class="feature-item"><span>Bathrooms</span><strong>2</strong></div>
+                        <div class="feature-item"><span>Parking</span><strong>Covered carport</strong></div>
+                    </div>
+                    <ul class="amenities-list">
+                        <li>Open-plan kitchen & living</li>
+                        <li>Modern built-in cupboards</li>
+                        <li>Private stoep/patio</li>
+                        <li>Pre-paid electricity</li>
+                    </ul>
+                </div>
+
+                <!-- 3-Bedroom Card -->
+                <div class="unit-card glass-card">
+                    <h3>3-Bedroom Townhouses</h3>
+                    <div class="unit-features">
+                        <div class="feature-item"><span>Size</span><strong>±105m²</strong></div>
+                        <div class="feature-item"><span>Bedrooms</span><strong>3</strong></div>
+                        <div class="feature-item"><span>Bathrooms</span><strong>2</strong></div>
+                        <div class="feature-item"><span>Parking</span><strong>Covered carport</strong></div>
+                    </div>
+                    <ul class="amenities-list">
+                        <li>Spacious main bedroom</li>
+                        <li>Family bathroom + en-suite</li>
+                        <li>Large living areas</li>
+                        <li>Storage room included</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Amenities -->
+    <section id="amenities" class="amenities">
+        <div class="container">
+            <h2 data-animate>Development Amenities</h2>
+            <div class="amenities-grid">
+                <div class="amenity-card glass-card">
+                    <div class="amenity-icon">🏊‍♂️</div>
+                    <h3>Communal Swimming Pool</h3>
+                    <p>Resort-style pool area for residents and families</p>
+                </div>
+                <div class="amenity-card glass-card">
+                    <div class="amenity-icon">🌳</div>
+                    <h3>Landscaped Gardens</h3>
+                    <p>Professionally maintained green spaces throughout</p>
+                </div>
+                <div class="amenity-card glass-card">
+                    <div class="amenity-icon">🚗</div>
+                    <h3>Covered Parking</h3>
+                    <p>Protected parking bay for every unit</p>
+                </div>
+                <div class="amenity-card glass-card">
+                    <div class="amenity-icon">🔒</div>
+                    <h3>Secure Complex</h3>
+                    <p>Controlled access and 24/7 security features</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Validation -->
+    <section id="validation" class="validation">
+        <div class="container">
+            <div class="validation-grid">
+                <div class="badge glass-card glow-badge">
+                    <span class="dot"></span>
+                    <span>All approvals in place</span>
+                </div>
+                <div class="badge glass-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                    <span>Secure process</span>
+                </div>
+                <div class="badge glass-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V6h5.17l2 2H20v10z"/></svg>
+                    <span>Due diligence under NDA</span>
+                </div>
+            </div>
+            <blockquote class="quote glass-card">
+                <p>“Roderick Park meets the demand sweet spot for Bloemfontein’s middle-income market with a shovel‑ready, scalable masterplan.”</p>
+                <cite>— Project Lead</cite>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Location & Amenities -->
+    <section id="location" class="location">
+        <div class="container">
+            <h2 data-animate>Strategic Location</h2>
+            <div class="location-grid">
+                <div class="glass-card">
+                    <h3>Prime Douglas Valley Position</h3>
+                    <ul>
+                        <li>5 minutes to Northridge Mall</li>
+                        <li>Easy N1 highway access</li>
+                        <li>Close to leading schools</li>
+                        <li>15 minutes to Bloemfontein Airport</li>
+                        <li>Established residential node</li>
+                    </ul>
+                </div>
+                <div class="map-container glass-card">
+                    <div id="map" class="leaflet-map" aria-label="Map of Douglas Valley, Bloemfontein"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Amenities (emoji rows) -->
+    <section id="key-amenities" class="key-amenities">
+        <div class="container">
+            <h2 data-animate>Key Amenities</h2>
+            <p class="key-amenities-sub">Everything you need within minutes of your door.</p>
+            <div class="amenity-rows">
+                <article class="amenity-row glass-card">
+                    <div class="amenity-emoji pink">🛍️</div>
+                    <div class="amenity-main">
+                        <h3>Northridge Mall</h3>
+                        <div class="amenity-meta">
+                            <span class="amenity-chip">Shopping</span>
+                        </div>
+                    </div>
+                    <div class="amenity-time">
+                        <div class="time-number">5 <span>min</span></div>
+                        <div class="time-sub">drive</div>
+                    </div>
+                </article>
+
+                <article class="amenity-row glass-card">
+                    <div class="amenity-emoji blue">🏙️</div>
+                    <div class="amenity-main">
+                        <h3>Bloemfontein CBD</h3>
+                        <div class="amenity-meta">
+                            <span class="amenity-chip">Business</span>
+                        </div>
+                    </div>
+                    <div class="amenity-time">
+                        <div class="time-number">10 <span>min</span></div>
+                        <div class="time-sub">drive</div>
+                    </div>
+                </article>
+
+                <article class="amenity-row glass-card">
+                    <div class="amenity-emoji orange">🚗</div>
+                    <div class="amenity-main">
+                        <h3>N1 Highway Access</h3>
+                        <div class="amenity-meta">
+                            <span class="amenity-chip">Transport</span>
+                        </div>
+                    </div>
+                    <div class="amenity-time">
+                        <div class="time-number">12 <span>min</span></div>
+                        <div class="time-sub">drive</div>
+                    </div>
+                </article>
+
+                <article class="amenity-row glass-card">
+                    <div class="amenity-emoji purple">✈️</div>
+                    <div class="amenity-main">
+                        <h3>Bram Fischer Airport</h3>
+                        <div class="amenity-meta">
+                            <span class="amenity-chip">Travel</span>
+                        </div>
+                    </div>
+                    <div class="amenity-time">
+                        <div class="time-number">15 <span>min</span></div>
+                        <div class="time-sub">drive</div>
+                    </div>
+                </article>
+
+                <article class="amenity-row glass-card">
+                    <div class="amenity-emoji green">🏫</div>
+                    <div class="amenity-main">
+                        <h3>Schools Cluster</h3>
+                        <div class="amenity-meta">
+                            <span class="amenity-chip">Education</span>
+                        </div>
+                    </div>
+                    <div class="amenity-time">
+                        <div class="time-number">8 <span>min</span></div>
+                        <div class="time-sub">drive</div>
+                    </div>
+                </article>
+
+                <article class="amenity-row glass-card">
+                    <div class="amenity-emoji teal">🎓</div>
+                    <div class="amenity-main">
+                        <h3>University of the Free State</h3>
+                        <div class="amenity-meta">
+                            <span class="amenity-chip">Education</span>
+                        </div>
+                    </div>
+                    <div class="amenity-time">
+                        <div class="time-number">18 <span>min</span></div>
+                        <div class="time-sub">drive</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masterplan / Phasing -->
+    <section id="phasing" class="phasing">
+        <div class="container">
+            <h2 data-animate>Masterplan & Phasing</h2>
+            <div class="phasing-accordion">
+
+                <!-- Phase 1 -->
+                <div class="phasing-item glass-card">
+                    <button class="phasing-header">
+                        <div class="phasing-header-main">
+                            <div class="phasing-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+                            <div>
+                                <h3>Erf 1829 - Phase 1</h3>
+                                <p class="meta">145 units • 4.2 hectares</p>
+                            </div>
+                        </div>
+                        <div class="phasing-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></div>
+                    </button>
+                    <div class="phasing-content">
+                        <p>Premium location adjacent to main access road. Mixed unit types with focus on 2-3 bedroom homes. First phase provides market testing opportunity.</p>
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Main entrance precinct</li>
+                            <li>Clubhouse location</li>
+                            <li>Premium positioning</li>
+                            <li>Mixed unit sizes</li>
+                        </ul>
+                        <div class="phasing-details-grid">
+                            <div class="detail-card glass-card">
+                                <div class="detail-header"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18px" height="18px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Site Details</div>
+                                <div class="detail-item"><span>Area:</span> <span>4.2 hectares</span></div>
+                                <div class="detail-item"><span>Units:</span> <span>145</span></div>
+                                <div class="detail-item"><span>Density:</span> <span>35 u/ha</span></div>
+                            </div>
+                            <div class="detail-card glass-card">
+                                <div class="detail-header"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18px" height="18px"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg> Timeline</div>
+                                <p>Immediate start capability</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phasing-item glass-card">
+                    <button class="phasing-header">
+                        <div class="phasing-header-main">
+                            <div class="phasing-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+                            <div>
+                                <h3>Erf 1830 - Phase 2</h3>
+                                <p class="meta">120 units • 3.8 hectares</p>
+                            </div>
+                        </div>
+                        <div class="phasing-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></div>
+                    </button>
+                    <div class="phasing-content">
+                         <p>Family-focused typologies and green corridor interface. Positioned for steady absorption following Phase 1.</p>
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Adjacent to green corridor</li>
+                            <li>Family-oriented unit mix</li>
+                            <li>Strong rental demand drivers</li>
+                        </ul>
+                        <div class="phasing-details-grid">
+                            <div class="detail-card glass-card">
+                                <div class="detail-header"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18px" height="18px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Site Details</div>
+                                <div class="detail-item"><span>Area:</span> <span>3.8 hectares</span></div>
+                                <div class="detail-item"><span>Units:</span> <span>120</span></div>
+                                <div class="detail-item"><span>Density:</span> <span>32 u/ha</span></div>
+                            </div>
+                            <div class="detail-card glass-card">
+                                <div class="detail-header"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18px" height="18px"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg> Timeline</div>
+                                <p>Planned start post-50% Phase 1 sell-out</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phasing-item glass-card">
+                     <button class="phasing-header">
+                        <div class="phasing-header-main">
+                            <div class="phasing-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+                            <div>
+                                <h3>Erf 1831 - Phase 3</h3>
+                                <p class="meta">110 units • 3.5 hectares</p>
+                            </div>
+                        </div>
+                        <div class="phasing-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg></div>
+                    </button>
+                    <div class="phasing-content">
+                        <p>Build-to-rent focused cluster with efficient unit mixes designed for institutional uptake or a managed portfolio.</p>
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Optimized for BTR</li>
+                            <li>Efficient unit layouts</li>
+                            <li>Potential for dedicated management facility</li>
+                        </ul>
+                        <div class="phasing-details-grid">
+                            <div class="detail-card glass-card">
+                                <div class="detail-header"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18px" height="18px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Site Details</div>
+                                <div class="detail-item"><span>Area:</span> <span>3.5 hectares</span></div>
+                                <div class="detail-item"><span>Units:</span> <span>110</span></div>
+                                <div class="detail-item"><span>Density:</span> <span>31 u/ha</span></div>
+                            </div>
+                            <div class="detail-card glass-card">
+                                <div class="detail-header"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18px" height="18px"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg> Timeline</div>
+                                <p>Flexible start, ideal for JV or bulk sale</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Buyers -->
+    <section id="target-buyers" class="target-buyers">
+        <div class="container">
+            <h2 data-animate>Target Market</h2>
+            <div class="buyers-grid">
+                <div class="buyer-chip glass-card">
+                    <span>Young Professionals</span>
+                </div>
+                <div class="buyer-chip glass-card">
+                    <span>First-Time Homeowners</span>
+                </div>
+                <div class="buyer-chip glass-card">
+                    <span>Small Families</span>
+                </div>
+                <div class="buyer-chip glass-card">
+                    <span>Rental Investors</span>
+                </div>
+                <div class="buyer-chip glass-card">
+                    <span>Buy-to-Let Portfolio</span>
+                </div>
+                <div class="buyer-chip glass-card">
+                    <span>Retirement Downsizing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Lead Capture Form -->
+    <section id="lead-form" class="lead-form">
+        <div class="container">
+            <div class="form-container glass-card">
+                <h2 data-animate>Request the Investment Pack</h2>
+                <form id="investmentForm" class="multi-step-form" novalidate>
+                    <!-- Step 1: User Type -->
+                    <div class="form-step active" data-step="1">
+                        <h3>I am a:</h3>
+                        <div class="user-type-buttons">
+                            <button type="button" class="user-type-btn" data-type="investor">Investor</button>
+                            <button type="button" class="user-type-btn" data-type="developer">Developer</button>
+                            <button type="button" class="user-type-btn" data-type="buyer">Buyer</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Contact & Preferences -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <input type="text" id="company" name="company">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="role">Your Role</label>
+                                <select id="role" name="role">
+                                    <option value="">Select role</option>
+                                    <option value="principal">Principal</option>
+                                    <option value="analyst">Analyst</option>
+                                    <option value="broker">Broker</option>
+                                    <option value="homebuyer">Homebuyer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="call_time">Preferred Call Time</label>
+                                <select id="call_time" name="call_time">
+                                    <option value="">Select time</option>
+                                    <option value="morning">Morning (08:00–12:00 SAST)</option>
+                                    <option value="afternoon">Afternoon (12:00–16:00 SAST)</option>
+                                    <option value="evening">Evening (16:00–18:00 SAST)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+                            <button type="button" class="btn btn-primary next-step">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Details & Consent (conditional) -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="how_heard">How did you hear about us?</label>
+                                <select id="how_heard" name="how_heard">
+                                    <option value="">Select</option>
+                                    <option value="referral">Referral</option>
+                                    <option value="social">Social Media</option>
+                                    <option value="search">Search Engine</option>
+                                    <option value="agent">Agent/Broker</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Investor/Developer fields -->
+                            <div id="investor-fields" class="conditional-fields">
+                                <div class="form-group">
+                                    <label for="aum">Assets Under Management</label>
+                                    <select id="aum" name="aum">
+                                        <option value="">Select range</option>
+                                        <option value="<5m">Under R5 million</option>
+                                        <option value="5-25m">R5–25 million</option>
+                                        <option value="25-100m">R25–100 million</option>
+                                        <option value=">100m">Over R100 million</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timeline">Investment Timeline</label>
+                                    <select id="timeline" name="timeline">
+                                        <option value="">Select</option>
+                                        <option value="0-3m">Immediate (0–3 months)</option>
+                                        <option value="3-6m">Short-term (3–6 months)</option>
+                                        <option value="6-12m">Medium (6–12 months)</option>
+                                        <option value=">12m">12+ months</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nda_file">NDA (optional upload)</label>
+                                    <input type="file" id="nda_file" name="nda_file" accept=".pdf,.doc,.docx">
+                                </div>
+                            </div>
+
+                            <!-- Buyer fields -->
+                            <div id="buyer-fields" class="conditional-fields">
+                                <div class="form-group">
+                                    <label for="price_band">Price Band</label>
+                                    <select id="price_band" name="price_band">
+                                        <option value="">Select</option>
+                                        <option value="under-850">Under R850k</option>
+                                        <option value="850-950">R850k–R950k</option>
+                                        <option value="950-1200">R950k–R1.2m</option>
+                                        <option value=">1200">R1.2m+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="move_in">Desired Move‑in Date</label>
+                                    <input type="month" id="move_in" name="move_in">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="consents">
+                            <label class="checkbox">
+                                <input type="checkbox" id="privacy_consent" name="privacy_consent" required>
+                                <span>I agree to the POPIA‑compliant <a href="#privacy">privacy notice</a> and understand this is not a guarantee of returns.</span>
+                            </label>
+                            <label class="checkbox">
+                                <input type="checkbox" id="marketing_optin" name="marketing_optin">
+                                <span>I’d like to receive updates about Roderick Park.</span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep()">Back</button>
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 data-animate>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item glass-card">
+                    <button class="faq-question">What approvals are in place?</button>
+                    <div class="faq-answer">
+                        <p>All municipal approvals, zoning, and bulk services are completed and ready for development.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button class="faq-question">What is the development timeline?</button>
+                    <div class="faq-answer">
+                        <p>Construction can commence immediately with phased delivery over 18-24 months.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button class="faq-question">What are the unit price ranges?</button>
+                    <div class="faq-answer">
+                        <p>Target market is R850k-R950k bracket, positioned for middle-income buyers.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button class="faq-question">Do you support institutional bulk purchases or JVs?</button>
+                    <div class="faq-answer">
+                        <p>Yes. The masterplan is designed for bulk transactions and JV structures. Please indicate interest in the form to access the detailed investment pack and NDA data room.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button class="faq-question">What due diligence documents are available?</button>
+                    <div class="faq-answer">
+                        <p>Under NDA we provide approvals, services confirmations, zoning documents, site information, demand analysis, and phasing financial summaries.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button class="faq-question">Is Roderick Park suited for build-to-rent strategies?</button>
+                    <div class="faq-answer">
+                        <p>Yes. The location, unit mix and price points align with build‑to‑rent metrics. A BTR configuration with phased exits is included in the investment case.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card">
+                    <button class="faq-question">How can I arrange a site visit?</button>
+                    <div class="faq-answer">
+                        <p>Use the “Book a Call / Site Visit” button or request a preferred time in the form. We’ll confirm access and meeting details within one business day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-disclaimer">
+                    <p><strong>Important:</strong> This is not a guarantee of returns. All investments carry risk. Please conduct your own due diligence.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Information</h4>
+                    <p>Turningpoint Property Group</p>
+                    <p>Daniel Lombard: <a href="tel:+27824256835">+27 82 425 6835</a></p>
+                    <p>Email: <a href="mailto:daniel@assistgroup.co.za">daniel@assistgroup.co.za</a></p>
+                </div>
+            </div>
+            <p id="privacy" class="footer-privacy">POPIA: By submitting the form you consent to the processing of your personal information for the purpose of responding to your enquiry and providing investment materials. We do not sell or share your data with third parties unrelated to this transaction. You may request deletion at any time.</p>
+        </div>
+    </footer>
+
+    <!-- FAB + Bottom Sheet CTA (mobile-first) -->
+    <button id="fab-cta" class="fab-cta" aria-controls="cta-sheet" aria-expanded="false" aria-label="Open quick actions">
+      <span class="fab-dot"></span><span class="fab-label">Contact</span>
+    </button>
+
+    <div id="cta-sheet" class="cta-sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cta-sheet-title">
+      <div class="cta-sheet__backdrop" tabindex="-1"></div>
+      <div class="cta-sheet__panel glass-card" tabindex="-1">
+        <div class="cta-sheet__handle" aria-hidden="true"></div>
+        <div class="cta-sheet__content">
+          <h3 id="cta-sheet-title" class="sheet-title">Quick actions</h3>
+          <div class="sheet-actions">
+            <button class="btn btn-primary" onclick="scrollToForm()">Request Investment Pack</button>
+            <button class="btn btn-secondary" onclick="bookCall()">Book a Call</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swiper Carousel JS -->
+    <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script>
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="main.js"></script>
+    <!-- Extra safety: remove legacy sticky CTA nodes if any slipped through -->
+    <script>
+      (function(){
+        function rm(){
+          try {
+            document.querySelectorAll('#sticky-cta,.sticky-cta,[role="complementary"][aria-live="polite"]').forEach(function(el){ el.remove(); });
+          } catch(e){}
+        }
+        if (document.readyState !== 'loading') rm();
+        else document.addEventListener('DOMContentLoaded', rm);
+        setTimeout(rm, 0); setTimeout(rm, 300); setTimeout(rm, 1000); setTimeout(rm, 3000);
+        new MutationObserver(rm).observe(document.documentElement, {childList:true,subtree:true});
+      })();
+    </script>
+
+    <!-- Back to Top Button -->
+    <a href="#hero" id="back-to-top" class="back-to-top glass-card" title="Back to top">&uarr;</a>
+</body>
+</html>

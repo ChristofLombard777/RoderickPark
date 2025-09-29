@@ -1,0 +1,15 @@
+# node / web
+node_modules/
+.next/
+dist/
+out/
+build/
+.vercel/
+.vscode/
+.DS_Store
+
+# env & secrets
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,36 @@
+{
+  "name": "roderick-park-landing-page",
+  "version": "1.0.0",
+  "description": "Modern landing page for Roderick Park residential development in Bloemfontein",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 8000 -o",
+    "dev": "npx live-server --port=8000 --open=/",
+    "optimize": "node optimize-images.mjs --avif",
+    "build": "echo 'No build process required - static HTML/CSS/JS'",
+    "serve": "python server.py"
+  },
+  "keywords": [
+    "landing-page",
+    "real-estate",
+    "glassmorphism",
+    "responsive",
+    "conversion-optimization"
+  ],
+  "author": "Turningpoint Property Group",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2",
+    "fast-glob": "^3.3.2",
+    "sharp": "^0.33.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/roderick-park-landing-page.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/roderick-park-landing-page/issues"
+  },
+  "homepage": "https://github.com/your-username/roderick-park-landing-page#readme"
+}
